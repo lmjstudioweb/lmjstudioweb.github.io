@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蓝莓酱工作室 · 创意无限</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A90E2',
+                        secondary: '#5C6BC0',
+                        accent: '#81D4FA',
+                        light: '#E3F2FD',
+                        dark: '#1A237E'
+                    },
+                    fontFamily: {
+                        fun: ['Comic Sans MS', 'Marker Felt', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto }
+            .text-shadow { text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+            .bounce-hover { transition: transform 0.3s ease; }
+            .bounce-hover:hover { transform: translateY(-5px); }
+        }
+    </style>
+    
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 3s ease-in-out infinite; }
+        .floating-delay-1 { animation: float 3s ease-in-out 0.5s infinite; }
+        .floating-delay-2 { animation: float 3s ease-in-out 1s infinite; }
+        
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+        .ripple-effect { position: relative; overflow: hidden; }
+        .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.3); transform: scale(0); animation: ripple 600ms linear; }
+        
+        .particle {
+            position: absolute;
+            left: 0;
+            top: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scroll-animate.active { opacity: 1; transform: translateY(0); }
+        .scroll-animate.slideInLeft {
+            opacity: 0; transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scroll-animate.slideInLeft.active { opacity: 1; transform: translateX(0); }
+        .scroll-animate.slideInRight {
+            opacity: 0; transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scroll-animate.slideInRight.active { opacity: 1; transform: translateX(0); }
+        .scroll-animate.slideInUp {
+            opacity: 0; transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scroll-animate.slideInUp.active { opacity: 1; transform: translateY(0); }
+        .scroll-animate.fadeInScale {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scroll-animate.fadeInScale.active { opacity: 1; transform: scale(1); }
+        .scroll-animate.flipInX {
+            opacity: 0; transform: perspective(400px) rotateX(90deg);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scroll-animate.flipInX.active { opacity: 1; transform: perspective(400px) rotateX(0deg); }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.25);
+        }
+        
+        .btn-enhanced {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-enhanced:hover::before { left: 100%; }
+        .btn-enhanced:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 5px #81D4FA, 0 0 10px #81D4FA, 0 0 15px #81D4FA, 0 0 20px #81D4FA;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(-45deg, #4A90E2, #5C6BC0, #81D4FA, #E3F2FD);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        #typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: white;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+        
+        .stat-number {
+            display: inline-block;
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #81D4FA, #4A90E2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(4px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .stat-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.85);
+            margin-top: 0.25rem;
+        }
+        
+        .flip-card {
+            perspective: 800px;
+            height: 260px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: rgba(74, 144, 226, 0.3);
+        }
+        .flip-card-front h4, .flip-card-back h4 { color: white; }
+        .flip-card-front p, .flip-card-back p { color: rgba(255,255,255,0.8); }
+        
+        #cursor-glow {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(129, 212, 250, 0.15), transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s linear, opacity 0.3s;
+            opacity: 0;
+        }
+        body:hover #cursor-glow { opacity: 1; }
+        
+        .floating-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #81D4FA, #4A90E2);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .floating-cta:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 12px 40px rgba(74, 144, 226, 0.6);
+        }
+        
+        .social-icon {
+            transition: transform 0.3s ease, color 0.3s;
+        }
+        .social-icon:hover {
+            transform: translateY(-4px) scale(1.2);
+            color: #81D4FA;
+        }
+        
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        .star { position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%; animation: twinkle 2s infinite; }
+        @keyframes twinkle { 0%,100%{opacity:0} 50%{opacity:1} }
+        
+        html { scroll-behavior: smooth; }
+        .bounce-fun:hover { animation: bounce-fun 0.6s ease; }
+        @keyframes bounce-fun { 0%,20%,50%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-10px)} 60%{transform:translateY(-5px)} }
+        .color-shift { animation: color-shift 3s ease-in-out infinite; }
+        @keyframes color-shift { 0%{color:#ff6b6b} 25%{color:#4ecdc4} 50%{color:#45b7d1} 75%{color:#96ceb4} 100%{color:#ffeaa7} }
+        .spin-bounce:hover { animation: spin-bounce 1s ease-in-out; }
+        @keyframes spin-bounce { 0%{transform:rotate(0deg) translateY(0)} 25%{transform:rotate(90deg) translateY(-5px)} 50%{transform:rotate(180deg) translateY(0)} 75%{transform:rotate(270deg) translateY(-5px)} 100%{transform:rotate(360deg) translateY(0)} }
+        .wave:hover { animation: wave 0.5s ease-in-out; }
+        @keyframes wave { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(5deg)} 75%{transform:rotate(-5deg)} }
+        .scale-pulse:hover { animation: scale-pulse 0.8s ease-in-out infinite; }
+        @keyframes scale-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+        .text-swing { display: inline-block; animation: text-swing 2s ease-in-out infinite; }
+        @keyframes text-swing { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+        
+        body, 
+        p, h1, h2, h3, h4, h5, h6, 
+        span, div, a, button, input, textarea, label,
+        .nav-list a, .card p, .stat-label, .flip-card p,
+        .about-card p, .services p, .team p, .contact p,
+        footer p, .login-method label, .login-method input,
+        .login-method .text-white\/70, .login-method .text-white\/80,
+        .text-white, .text-white\/70, .text-white\/80, .text-white\/90 {
+            color: #ffffff !important;
+        }
+        
+        .text-accent, .text-blue-400, .text-pink-400, 
+        .text-green-400, .text-yellow-400, .text-primary {
+            color: #81D4FA !important;
+        }
+        input::placeholder, textarea::placeholder {
+            color: rgba(255,255,255,0.7) !important;
+        }
+        .stat-number {
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+        }
+        .nav-list a { color: rgba(255,255,255,0.9) !important; }
+        .nav-list a:hover { color: #81D4FA !important; }
+        .text-white\/70 { color: rgba(255,255,255,0.85) !important; }
+        .text-white\/80 { color: rgba(255,255,255,0.9) !important; }
+        #loginModal a { color: #81D4FA !important; }
+        #loginModal a:hover { color: #a8d8ff !important; }
+        
+        .btn-enhanced, .bg-accent, .bg-primary, .bg-secondary {
+            color: #fff !important;
+        }
+        .bg-accent.text-dark { color: #1A237E !important; }
+        
+        .flip-card-front, .flip-card-back { color: white !important; }
+        .flip-card-front i, .flip-card-back i { color: #81D4FA !important; }
+
+        #contactFormReal .error-msg {
+            color: #fca5a5;
+            font-size: 0.8rem;
+            margin-top: 0.35rem;
+            display: none;
+        }
+        #contactFormReal input.error,
+        #contactFormReal textarea.error {
+            border-color: #f87171 !important;
+            box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25);
+        }
+        #contactFormReal input.error ~ .error-msg,
+        #contactFormReal textarea.error ~ .error-msg {
+            display: block;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        .shake { animation: shake 0.4s ease; }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-primary via-secondary to-dark text-white font-fun">
+    <div id="cursor-glow"></div>
+
+    <div id="particles-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-[5]">
+        <div class="stars"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-4 bg-primary/80 backdrop-blur-sm">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+                    <i class="fa fa-paint-brush text-2xl text-accent"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-white">蓝莓酱工作室</span>
+            </a>
+            
+            <button class="hidden md:block bg-accent hover:bg-accent/90 text-dark px-4 py-2 rounded-full font-medium transition-all bounce-hover text-lg ml-6 login-button">
+                登录
+            </button>
+            
+            <div class="hidden md:flex items-center space-x-6 ml-auto">
+                <a href="#about" class="hover:text-accent transition-all text-lg text-white">关于我们</a>
+                <a href="#services" class="hover:text-accent transition-all text-lg text-white">我们会做什么</a>
+                <a href="#projects" class="hover:text-accent transition-all text-lg text-white">蓝莓酱综合社区</a>
+                <a href="#team" class="hover:text-accent transition-all text-lg text-white">工作室成员</a>
+                <a href="#contact" class="hover:text-accent transition-all text-lg text-white">联系我们</a>
+            </div>
+            
+            <button id="menuBtn" class="md:hidden text-2xl text-white">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <div id="mobileMenu" class="md:hidden hidden bg-dark/80 backdrop-blur-md absolute w-full">
+            <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+                <a href="#about" class="py-2 hover:text-accent transition-all text-lg text-white">关于我们</a>
+                <a href="#services" class="py-2 hover:text-accent transition-all text-lg text-white">我们会做什么</a>
+                <a href="#projects" class="py-2 hover:text-accent transition-all text-lg text-white">蓝莓酱综合社区</a>
+                <a href="#team" class="py-2 hover:text-accent transition-all text-lg text-white">工作室成员</a>
+                <a href="#contact" class="py-2 hover:text-accent transition-all text-lg text-white">联系我们</a>
+                <button class="bg-accent hover:bg-accent/90 text-dark px-4 py-2 rounded-full font-medium transition-all bounce-hover text-lg w-full login-button">
+                    登录
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="min-h-screen flex items-center pt-20 relative overflow-hidden animated-gradient">
+        <div class="absolute top-1/4 right-1/4 w-64 h-64 bg-accent/20 rounded-full filter blur-3xl floating"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-primary/30 rounded-full filter blur-3xl floating-delay-1"></div>
+        <div class="absolute top-1/2 left-1/3 w-40 h-40 bg-secondary/20 rounded-full filter blur-2xl floating-delay-2"></div>
+        
+        <div class="container mx-auto px-4 md:px-8 py-20 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-tight text-shadow text-white">
+                        我们是<br>
+                        <span class="text-accent">蓝莓酱工作室</span>
+                    </h1>
+                    <div class="text-[clamp(1.2rem,3vw,1.8rem)] text-white max-w-lg h-12">
+                        <span id="typed-text"></span><span id="typing-cursor"></span>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button id="view-works-btn" class="bg-accent hover:bg-accent/90 text-dark px-6 py-3 rounded-full font-medium transition-all flex items-center gap-2 bounce-hover text-lg btn-enhanced ripple-effect">
+                            看看蓝莓酱综合社区
+                            <i class="fa fa-arrow-right"></i>
+                        </button>
+                        <button id="about-btn" class="bg-transparent border-2 border-white/30 hover:border-white/50 text-white px-6 py-3 rounded-full font-medium transition-all flex items-center gap-2 bounce-hover text-lg hover:bg-white/10">
+                            了解更多
+                            <i class="fa fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="relative z-10 transform">
+                        <div class="w-80 h-80 mx-auto bg-gradient-to-br from-accent/40 to-primary/40 rounded-3xl backdrop-blur-sm border border-white/20 p-8 neon-glow floating">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-paint-brush text-5xl text-accent"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-shadow text-white">创意无限</h3>
+                                    <p class="text-white/80 mt-2">用色彩点亮生活</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-16 h-16 bg-secondary/40 rounded-full blur-sm floating-delay-1"></div>
+                    <div class="absolute -bottom-4 -left-4 w-20 h-20 bg-accent/40 rounded-full blur-sm floating-delay-2"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 统计数字区域 -->
+    <section class="py-16 relative z-10 border-t border-b border-white/10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="stat-item scroll-animate slideInUp">
+                    <div class="stat-number" data-target="12">0</div>
+                    <div class="stat-label">原创作品</div>
+                </div>
+                <div class="stat-item scroll-animate slideInUp" style="transition-delay:0.1s">
+                    <div class="stat-number" data-target="4">0</div>
+                    <div class="stat-label">核心成员</div>
+                </div>
+                <div class="stat-item scroll-animate slideInUp" style="transition-delay:0.2s">
+                    <div class="stat-number" data-target="2">0</div>
+                    <div class="stat-label">合作项目</div>
+                </div>
+                <div class="stat-item scroll-animate slideInUp" style="transition-delay:0.3s">
+                    <div class="stat-number" data-target="0">0</div>
+                    <div class="stat-label">社区用户</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 relative overflow-hidden">
+        <div class="absolute top-10 right-10 w-72 h-72 bg-accent/10 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-primary/10 rounded-full filter blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-white">
+                    关于<span class="text-accent">我们</span>
+                </h2>
+                <p class="text-[clamp(1rem,2.5vw,1.3rem)] text-white/90 max-w-3xl mx-auto">蓝莓酱工作室成立于2024年，是一个由热爱艺术和创作的年轻人组成的团队。我们致力于将想象力转化为有趣的作品，带给大家快乐和启发。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInLeft">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-accent/40 to-primary/40 rounded-full flex items-center justify-center">
+                        <i class="fa fa-heart text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">我们的热爱</h3>
+                    <p class="text-white/80">我们热爱艺术，热爱创作，热爱用双手打造美好。无论是画画、做手工还是设计，每一份作品都倾注了我们的热情和心血。</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate fadeInScale">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-secondary/40 to-primary/40 rounded-full flex items-center justify-center">
+                        <i class="fa fa-lightbulb text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">创新精神</h3>
+                    <p class="text-white/80">我们不断探索新的创作方式和表达形式，将传统艺术与现代技术相结合，创造出独具特色的作品。</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInRight">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary/40 to-secondary/40 rounded-full flex items-center justify-center">
+                        <i class="fa fa-star text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">追求卓越</h3>
+                    <p class="text-white/80">我们对每一份作品都精益求精，追求完美的细节和卓越的品质，努力为大家呈现最好的视觉体验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们会做什么 -->
+    <section id="services" class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-white">
+                    我们会做<span class="text-accent">什么</span>
+                </h2>
+                <p class="text-[clamp(1rem,2.5vw,1.3rem)] text-white/90 max-w-3xl mx-auto">我们提供多种艺术创作服务，从插画设计到手工制作，满足不同客户的需求。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInLeft">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-accent/40 to-primary/40 rounded-full flex items-center justify-center">
+                        <i class="fa fa-pencil text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">插画设计</h3>
+                    <p class="text-white/70 text-sm">数字绘画、角色设计、绘本创作等</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInUp">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-secondary/40 to-primary/40 rounded-full flex items-center justify-center">
+                        <i class="fa fa-scissors text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">手工制作</h3>
+                    <p class="text-white/70 text-sm">手工饰品、纸艺、陶艺等创意手工制品</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInUp">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-primary/40 to-secondary/40 rounded-full flex items-center justify-center">
+                        <i class="fa fa-palette text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">数字艺术</h3>
+                    <p class="text-white/70 text-sm">数字绘画、概念设计、UI设计等</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInRight">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-accent/40 to-secondary/40 rounded-full flex items-center justify-center">
+                        <i class="fa fa-brush text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">传统绘画</h3>
+                    <p class="text-white/70 text-sm">水彩画、油画、素描等传统艺术创作</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 创意作品集（3D翻转） -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-white">
+                    创意<span class="text-accent">作品集</span>
+                </h2>
+                <p class="text-[clamp(1rem,2.5vw,1.3rem)] text-white/90 max-w-3xl mx-auto">鼠标悬停查看作品详情，感受3D翻转的魅力</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flip-card scroll-animate flipInX">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa fa-paint-brush text-5xl text-accent mb-4"></i>
+                            <h4 class="text-xl font-bold">插画系列</h4>
+                            <p class="text-white/70 text-sm">梦幻水彩插画</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold text-accent">✨ 梦幻森林</h4>
+                            <p class="text-white/80 text-sm mt-2">用水彩描绘神秘森林，色彩斑斓，充满想象力。</p>
+                            <span class="mt-3 text-xs bg-accent/20 px-3 py-1 rounded-full text-white">2024</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card scroll-animate flipInX" style="transition-delay:0.1s">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa fa-cube text-5xl text-accent mb-4"></i>
+                            <h4 class="text-xl font-bold">手工饰品</h4>
+                            <p class="text-white/70 text-sm">独一无二的创作</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold text-accent">✨ 星辰耳环</h4>
+                            <p class="text-white/80 text-sm mt-2">手工绕线搭配天然石，每一对都是孤品。</p>
+                            <span class="mt-3 text-xs bg-accent/20 px-3 py-1 rounded-full text-white">2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card scroll-animate flipInX" style="transition-delay:0.2s">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa fa-code text-5xl text-accent mb-4"></i>
+                            <h4 class="text-xl font-bold">编程艺术</h4>
+                            <p class="text-white/70 text-sm">创意代码生成</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold text-accent">✨ 算法之花</h4>
+                            <p class="text-white/80 text-sm mt-2">用Processing生成的动态花朵，每一帧都不同。</p>
+                            <span class="mt-3 text-xs bg-accent/20 px-3 py-1 rounded-full text-white">2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card scroll-animate flipInX" style="transition-delay:0.3s">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa fa-music text-5xl text-accent mb-4"></i>
+                            <h4 class="text-xl font-bold">音乐创作</h4>
+                            <p class="text-white/70 text-sm">原创配乐</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold text-accent">✨ 星空序曲</h4>
+                            <p class="text-white/80 text-sm mt-2">钢琴与电子乐融合，营造宇宙空灵感。</p>
+                            <span class="mt-3 text-xs bg-accent/20 px-3 py-1 rounded-full text-white">2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 蓝莓酱综合社区 -->
+    <section id="projects" class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-white">
+                    蓝莓酱<span class="text-accent">综合社区</span>
+                </h2>
+                <p class="text-[clamp(1rem,2.5vw,1.3rem)] text-white/90 max-w-3xl mx-auto">展示我们精心准备的艺术社区，希望能带给你灵感和快乐。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <a href="lanmeijiang.studio.codetown.explore.html" class="block bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 hover:bg-white/15 transition-all card-hover scroll-animate slideInLeft">
+                    <div class="h-48 bg-gradient-to-br from-accent/40 to-primary/40 flex items-center justify-center">
+                        <i class="fa fa-code text-6xl text-white/60"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">编程小镇</h3>
+                        <p class="text-white/70 text-sm mb-4">一个充满创造力的编程社区，学习编程技能，分享创意项目。</p>
+                    </div>
+                </a>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 hover:bg-white/15 transition-all card-hover scroll-animate fadeInScale">
+                    <div class="h-48 bg-gradient-to-br from-secondary/40 to-primary/40 flex items-center justify-center">
+                        <i class="fa fa-cube text-6xl text-white/60"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">手工饰品系列</h3>
+                        <p class="text-white/70 text-sm mb-4">精美的手工饰品，每一件都是独一无二的艺术品。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-xs">手工</span>
+                            <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs">饰品</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 hover:bg-white/15 transition-all card-hover scroll-animate slideInRight">
+                    <div class="h-48 bg-gradient-to-br from-primary/40 to-secondary/40 flex items-center justify-center">
+                        <i class="fa fa-paint-brush text-6xl text-white/60"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">水彩风景画</h3>
+                        <p class="text-white/70 text-sm mb-4">用细腻的水彩技法描绘自然风景，传递宁静与美好。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs">水彩</span>
+                            <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs">风景</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="lanmeijiang.studio.codetown.explore.html" id="block-runner-card" class="block bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 hover:bg-white/15 transition-all card-hover scroll-animate slideInLeft">
+                    <div class="h-48 bg-gradient-to-br from-accent/40 to-secondary/40 flex items-center justify-center relative overflow-hidden">
+                        <i class="fa fa-gamepad text-6xl text-white/60"></i>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="px-3 py-1 bg-accent text-dark rounded-full text-xs font-bold">热门游戏</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">方块跑酷</h3>
+                        <p class="text-white/70 text-sm mb-4">一个充满挑战的跑酷游戏，测试你的反应速度和操作技巧！</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs">游戏</span>
+                            <span class="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-xs">Scratch</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 hover:bg-white/15 transition-all card-hover scroll-animate fadeInScale">
+                    <div class="h-48 bg-gradient-to-br from-secondary/40 to-accent/40 flex items-center justify-center">
+                        <i class="fa fa-music text-6xl text-white/60"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">原创音乐</h3>
+                        <p class="text-white/70 text-sm mb-4">工作室成员创作的原创音乐作品，风格多样，充满创意。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-xs">音乐</span>
+                            <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs">原创</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 hover:bg-white/15 transition-all card-hover scroll-animate slideInRight">
+                    <div class="h-48 bg-gradient-to-br from-primary/40 to-accent/40 flex items-center justify-center">
+                        <i class="fa fa-book text-6xl text-white/60"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">绘本故事</h3>
+                        <p class="text-white/70 text-sm mb-4">原创绘本故事，用图画和文字讲述温暖人心的故事。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs">绘本</span>
+                            <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs">故事</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作室成员 -->
+    <section id="team" class="py-20 relative overflow-hidden">
+        <div class="absolute top-20 left-20 w-64 h-64 bg-accent/10 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-80 h-80 bg-primary/10 rounded-full filter blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-white">
+                    工作室<span class="text-accent">成员</span>
+                </h2>
+                <p class="text-[clamp(1rem,2.5vw,1.3rem)] text-white/90 max-w-3xl mx-auto">认识我们才华横溢的团队成员，每一位都是各自领域的专家。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInLeft">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-blue-500/30">
+                        <img src="蓝莓酱.png" alt="蓝莓酱" class="w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/blueberry/100/100'">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">蓝莓酱</h3>
+                    <p class="text-blue-400 text-sm mb-3">蓝莓酱工作室创始人</p>
+                    <p class="text-white/70 text-sm mb-4">经常搞些有的没的</p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-400/20 transition-all social-icon">
+                            <i class="fa fa-weibo text-blue-400"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-400/20 transition-all social-icon">
+                            <i class="fa fa-instagram text-blue-400"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInUp">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-pink-500/30">
+                        <img src="草莓酱.png" alt="草莓酱" class="w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/strawberry/100/100'">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">草莓酱</h3>
+                    <p class="text-pink-400 text-sm mb-3">喜欢和蓝莓酱一起玩</p>
+                    <p class="text-white/70 text-sm mb-4">画画、手工</p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-pink-400/20 transition-all social-icon">
+                            <i class="fa fa-weibo text-pink-400"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-pink-400/20 transition-all social-icon">
+                            <i class="fa fa-instagram text-pink-400"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInUp">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-green-500/30">
+                        <img src="抹茶酱.png" alt="抹茶酱" class="w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/matcha/100/100'">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">抹茶酱</h3>
+                    <p class="text-green-400 text-sm mb-3">一个“普通”的酱？</p>
+                    <p class="text-white/70 text-sm mb-4">左右横跳主力军</p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-green-400/20 transition-all social-icon">
+                            <i class="fa fa-github text-green-400"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-green-400/20 transition-all social-icon">
+                            <i class="fa fa-code text-green-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInUp">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-white/30">
+                        <img src="白巧酱.png" alt="白巧酱" class="w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/whitechoco/100/100'">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">白巧酱</h3>
+                    <p class="text-white text-sm mb-3">文案 / 策划</p>
+                    <p class="text-white/70 text-sm mb-4">负责故事创作和项目策划</p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all social-icon">
+                            <i class="fa fa-weibo text-white"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all social-icon">
+                            <i class="fa fa-pencil text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 text-center hover:bg-white/15 transition-all card-hover scroll-animate slideInRight">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-yellow-400/30">
+                        <img src="柠檬酱.png" alt="柠檬酱" class="w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/lemon/100/100'">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">柠檬酱</h3>
+                    <p class="text-yellow-400 text-sm mb-3">摄影师 / 导演</p>
+                    <p class="text-white/70 text-sm mb-4">记录精彩瞬间，Action！</p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-400/20 transition-all social-icon">
+                            <i class="fa fa-camera text-yellow-400"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-400/20 transition-all social-icon">
+                            <i class="fa fa-video-camera text-yellow-400"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 scroll-animate">
+                <a href="#contact" class="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-dark px-8 py-3 rounded-full font-medium transition-all bounce-hover text-lg btn-enhanced">
+                    <i class="fa fa-user-plus"></i>
+                    申请加入我们
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们（真正发送到 lmjstudio@126.com） -->
+    <section id="contact" class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-white">
+                    联系<span class="text-accent">我们</span>
+                </h2>
+                <p class="text-[clamp(1rem,2.5vw,1.3rem)] text-white/90 max-w-3xl mx-auto">有任何问题或合作意向？欢迎随时联系我们！</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- 左侧：联系信息 -->
+                <div class="space-y-6 scroll-animate slideInLeft">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                            <i class="fa fa-envelope text-accent text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">邮箱</h3>
+                            <p class="text-white/80">lmjstudio@126.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                            <i class="fa fa-phone text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">电话</h3>
+                            <p class="text-white/80">+86 138 0000 0000</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center">
+                            <i class="fa fa-map-marker text-secondary text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">地址</h3>
+                            <p class="text-white/80">创意园区A座101室</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4 pt-6">
+                        <a href="#" class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent/20 transition-all social-icon" aria-label="微博">
+                            <i class="fa fa-weibo text-xl text-accent"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent/20 transition-all social-icon" aria-label="微信">
+                            <i class="fa fa-wechat text-xl text-accent"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent/20 transition-all social-icon" aria-label="Instagram">
+                            <i class="fa fa-instagram text-xl text-accent"></i>
+                        </a>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-white/5 border border-white/10 rounded-xl text-white/60 text-sm">
+                        <i class="fa fa-clock-o mr-2"></i> 工作时间：周一至周五 10:00 – 18:00，我们会在 24 小时内回复。
+                    </div>
+                </div>
+
+                <!-- 右侧：真正可提交的表单（FormSubmit 发送到 lmjstudio@126.com） -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 scroll-animate slideInRight">
+                    <!--
+                      使用 FormSubmit 免费服务，无需后端即可把表单内容发到邮箱。
+                      首次提交时 FormSubmit 会向 lmjstudio@126.com 发送一封确认邮件，
+                      在邮箱里点击确认链接后，以后所有提交都会直接投递。
+                      注意：action 里的邮箱请保持与收件邮箱一致。
+                    -->
+                    <form id="contactFormReal"
+                          action="https://formsubmit.co/lmjstudio@126.com"
+                          method="POST"
+                          class="space-y-5" novalidate>
+                        <!-- FormSubmit 配置 -->
+                        <input type="hidden" name="_subject" value="蓝莓酱工作室网站 · 新的联系消息">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" value="https://lanmeijiang.studio.thankyou.html">
+                        <!-- 防垃圾：蜜罐字段（正常用户看不到，机器人会填） -->
+                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+                        <div>
+                            <label for="contactName" class="block text-base font-medium mb-2 text-white">姓名 <span class="text-red-300">*</span></label>
+                            <input type="text" id="contactName" name="name" required
+                                   class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-accent transition"
+                                   placeholder="请输入你的姓名">
+                            <p class="error-msg">请输入姓名</p>
+                        </div>
+                        <div>
+                            <label for="contactEmail" class="block text-base font-medium mb-2 text-white">邮箱 <span class="text-red-300">*</span></label>
+                            <input type="email" id="contactEmail" name="email" required
+                                   class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-accent transition"
+                                   placeholder="请输入你的邮箱">
+                            <p class="error-msg">请输入有效的邮箱地址</p>
+                        </div>
+                        <div>
+                            <label for="contactSubject" class="block text-base font-medium mb-2 text-white">主题</label>
+                            <input type="text" id="contactSubject" name="subject"
+                                   class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-accent transition"
+                                   placeholder="例如：合作咨询 / 问题反馈">
+                        </div>
+                        <div>
+                            <label for="contactMessage" class="block text-base font-medium mb-2 text-white">消息 <span class="text-red-300">*</span></label>
+                            <textarea id="contactMessage" name="message" rows="4" required
+                                      class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-accent transition resize-vertical"
+                                      placeholder="请输入你的消息"></textarea>
+                            <p class="error-msg">请输入消息内容</p>
+                        </div>
+
+                        <!-- 提交反馈区域 -->
+                        <div id="contactFormFeedback" class="hidden text-sm px-4 py-2.5 rounded-lg border"></div>
+
+                        <button type="submit" id="contactSubmitBtn"
+                                class="bg-accent hover:bg-accent/90 text-dark w-full px-6 py-3 rounded-full font-medium transition-all bounce-hover text-lg btn-enhanced flex items-center justify-center gap-2">
+                            <i class="fa fa-paper-plane"></i> 发送消息
+                        </button>
+                        <p class="text-xs text-white/40 text-center mt-2">消息将发送至 lmjstudio@126.com，我们不会向第三方分享你的信息。</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
+                        <i class="fa fa-paint-brush text-lg text-accent"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">蓝莓酱工作室</span>
+                </div>
+                <p class="text-white/70 text-sm mb-4">用创意点亮生活，用艺术温暖人心</p>
+                <div class="flex justify-center space-x-4 mb-4">
+                    <a href="#" class="text-white/50 hover:text-accent transition-all text-2xl social-icon"><i class="fa fa-weibo"></i></a>
+                    <a href="#" class="text-white/50 hover:text-accent transition-all text-2xl social-icon"><i class="fa fa-wechat"></i></a>
+                    <a href="#" class="text-white/50 hover:text-accent transition-all text-2xl social-icon"><i class="fa fa-instagram"></i></a>
+                    <a href="#" class="text-white/50 hover:text-accent transition-all text-2xl social-icon"><i class="fa fa-github"></i></a>
+                </div>
+                <p class="text-white/40 text-xs">© 2024 蓝莓酱工作室. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 悬浮“加入我们”按钮 -->
+    <button id="floating-cta" class="floating-cta">
+        <i class="fa fa-user-plus"></i> 加入我们
+    </button>
+
+    <!-- 登录窗口 -->
+    <style>
+        #loginModalContent { transition: transform 0.35s cubic-bezier(0.34,1.4,0.64,1), opacity 0.3s ease; }
+        button.login-button { position: relative; }
+        .login-tabs button { transition: color 0.3s ease; }
+        #tabSlider { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .login-input { transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
+        .login-input:focus { background: rgba(255,255,255,0.15); }
+        @keyframes loginSpin { to { transform: rotate(360deg); } }
+        .login-spinner { display: inline-block; animation: loginSpin 0.8s linear infinite; }
+    </style>
+    <div id="loginModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="relative bg-gradient-to-b from-white/15 to-white/5 backdrop-blur-xl rounded-3xl border border-white/15 p-8 max-w-md w-full mx-4 transform transition-all scale-95 opacity-0 text-white shadow-2xl overflow-hidden" id="loginModalContent">
+            <div class="absolute -top-20 -right-20 w-56 h-56 bg-accent/20 rounded-full filter blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-16 w-56 h-56 bg-primary/20 rounded-full filter blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 mx-auto mb-3 bg-gradient-to-br from-accent to-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/40">
+                        <i class="fa fa-paint-brush text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">欢迎回来</h3>
+                    <p class="text-white/60 text-sm mt-1">登录蓝莓酱工作室，继续你的创意之旅</p>
+                </div>
+                <button id="closeLoginModal" class="absolute top-0 right-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70 hover:text-white transition-all">
+                    <i class="fa fa-times"></i>
+                </button>
+
+                <div class="relative flex mb-6 login-tabs bg-white/5 rounded-xl p-1 border border-white/10">
+                    <div id="tabSlider" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-accent/20 rounded-lg border border-accent/30"></div>
+                    <button id="accountLoginTab" class="relative z-10 flex-1 py-2 text-center font-medium rounded-lg text-accent">
+                        <i class="fa fa-user mr-1.5"></i>用户名密码
+                    </button>
+                    <button id="phoneLoginTab" class="relative z-10 flex-1 py-2 text-center font-medium rounded-lg text-white/60">
+                        <i class="fa fa-mobile-alt mr-1.5"></i>手机验证码
+                    </button>
+                </div>
+
+                <div id="loginMsg" class="hidden mb-4 text-sm px-4 py-2.5 rounded-lg border"></div>
+
+                <form id="loginForm" class="space-y-5" novalidate>
+                    <div class="login-method space-y-5" id="accountLogin">
+                        <div class="relative">
+                            <i class="fa fa-user absolute left-4 top-1/2 -translate-y-1/2 text-white/40"></i>
+                            <input type="text" id="username" class="login-input w-full bg-white/10 border border-white/20 rounded-xl pl-11 pr-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/30" placeholder="用户名">
+                        </div>
+                        <div class="relative">
+                            <i class="fa fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-white/40"></i>
+                            <input type="password" id="password" class="login-input w-full bg-white/10 border border-white/20 rounded-xl pl-11 pr-11 py-3 text-white placeholder-white/40 focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/30" placeholder="密码">
+                            <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-white/40 hover:text-accent transition-all">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="relative flex-1">
+                                <i class="fa fa-shield-alt absolute left-4 top-1/2 -translate-y-1/2 text-white/40"></i>
+                                <input type="text" id="captcha" maxlength="4" class="login-input w-full bg-white/10 border border-white/20 rounded-xl pl-11 pr-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/30 tracking-widest" placeholder="验证码">
+                            </div>
+                            <canvas id="captchaCanvas" width="120" height="48" class="w-[120px] h-12 rounded-xl cursor-pointer border border-white/20 hover:border-accent/50 transition-all" title="看不清？点击刷新"></canvas>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <label class="flex items-center gap-2 text-white/70 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 rounded bg-white/10 border-white/20 text-accent focus:ring-accent/50">
+                                <span>记住密码</span>
+                            </label>
+                            <a href="#" class="text-accent/80 hover:text-accent transition-all">忘记密码？</a>
+                        </div>
+                        <div class="text-xs text-white/50 text-center bg-white/5 border border-white/10 rounded-lg py-2">
+                            演示账号：lmj　密码：lmjstudio/1234
+                        </div>
+                    </div>
+                    <div class="login-method hidden space-y-5" id="phoneLogin">
+                        <div class="relative">
+                            <i class="fa fa-mobile-alt absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-lg"></i>
+                            <input type="tel" id="phone" maxlength="11" class="login-input w-full bg-white/10 border border-white/20 rounded-xl pl-11 pr-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/30" placeholder="手机号">
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="relative flex-1">
+                                <i class="fa fa-comment-dots absolute left-4 top-1/2 -translate-y-1/2 text-white/40"></i>
+                                <input type="text" id="verificationCode" maxlength="6" class="login-input w-full bg-white/10 border border-white/20 rounded-xl pl-11 pr-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/30 tracking-widest" placeholder="验证码">
+                            </div>
+                            <button type="button" id="sendCodeBtn" class="flex-shrink-0 bg-primary/80 hover:bg-primary text-white px-4 py-3 rounded-xl font-medium transition-all text-sm whitespace-nowrap border border-primary/50">发送验证码</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="loginSubmitBtn" class="bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white w-full px-6 py-3 rounded-xl font-bold transition-all bounce-hover text-lg shadow-lg shadow-primary/30">
+                        登 录
+                    </button>
+                </form>
+                <div class="mt-5 text-center text-white/70 text-sm">
+                    还没有账号？ <a href="#" class="text-accent hover:text-accent/80 transition-all font-medium">申请加入蓝莓酱工作室</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2', 'shadow-lg');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-2', 'shadow-lg');
+                }
+            });
+
+            const menuBtn = document.getElementById('menuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    const icon = menuBtn.querySelector('i');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.classList.replace('fa-times', 'fa-bars');
+                    } else {
+                        icon.classList.replace('fa-bars', 'fa-times');
+                    }
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            const icon = menuBtn.querySelector('i');
+                            icon.classList.replace('fa-times', 'fa-bars');
+                        }
+                    }
+                });
+            });
+
+            const scrollAnimateElements = document.querySelectorAll('.scroll-animate');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            scrollAnimateElements.forEach(el => observer.observe(el));
+
+            (function typeEffect() {
+                const phrases = ['热爱创造', '用艺术点亮世界', '想象力边界 = 无限', '和蓝莓酱一起玩转创意', '加入我们', '你知道吗这个网站有3个彩蛋awa'];
+                let idx = 0, charIdx = 0, isDeleting = false;
+                const el = document.getElementById('typed-text');
+                if (!el) return;
+                const typeInterval = 120, deleteInterval = 60, pause = 1500;
+
+                function type() {
+                    const current = phrases[idx];
+                    if (!isDeleting) {
+                        el.textContent = current.substring(0, charIdx + 1);
+                        charIdx++;
+                        if (charIdx === current.length) {
+                            isDeleting = true;
+                            setTimeout(type, pause);
+                            return;
+                        }
+                        setTimeout(type, typeInterval);
+                    } else {
+                        el.textContent = current.substring(0, charIdx - 1);
+                        charIdx--;
+                        if (charIdx === 0) {
+                            isDeleting = false;
+                            idx = (idx + 1) % phrases.length;
+                            setTimeout(type, typeInterval);
+                            return;
+                        }
+                        setTimeout(type, deleteInterval);
+                    }
+                }
+                type();
+            })();
+
+            (function animateNumbers() {
+                const statEls = document.querySelectorAll('.stat-number');
+                if (!statEls.length) return;
+                const numObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            const target = parseInt(el.dataset.target);
+                            if (!target) return;
+                            let current = 0;
+                            const step = Math.ceil(target / 60);
+                            const timer = setInterval(() => {
+                                current += step;
+                                if (current >= target) {
+                                    el.textContent = target;
+                                    clearInterval(timer);
+                                } else {
+                                    el.textContent = current;
+                                }
+                            }, 20);
+                            numObserver.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                statEls.forEach(el => numObserver.observe(el));
+            })();
+
+            (function cursorGlow() {
+                const glow = document.getElementById('cursor-glow');
+                if (!glow) return;
+                document.addEventListener('mousemove', (e) => {
+                    glow.style.left = e.clientX + 'px';
+                    glow.style.top = e.clientY + 'px';
+                });
+            })();
+
+            const floatingCta = document.getElementById('floating-cta');
+            if (floatingCta) {
+                floatingCta.addEventListener('click', () => {
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            (function enhancedParticles() {
+                const container = document.getElementById('particles-bg');
+                if (!container) return;
+                const colors = ['#81D4FA', '#4A90E2', '#5C6BC0', '#E3F2FD', '#2196F3', '#64B5F6'];
+                const particles = [];
+                let mouseX = -9999, mouseY = -9999;
+                let mouseVX = 0, mouseVY = 0;
+                let lastMX = null, lastMY = null;
+
+                document.addEventListener('mousemove', (e) => {
+                    if (lastMX !== null) {
+                        mouseVX = Math.max(-8, Math.min(8, mouseVX + (e.clientX - lastMX) * 0.05));
+                        mouseVY = Math.max(-8, Math.min(8, mouseVY + (e.clientY - lastMY) * 0.05));
+                    }
+                    lastMX = e.clientX;
+                    lastMY = e.clientY;
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+                let scrollImpulse = 0;
+                window.addEventListener('wheel', (e) => {
+                    scrollImpulse = Math.max(-6, Math.min(6, scrollImpulse - e.deltaY * 0.02));
+                }, { passive: true });
+
+                function createParticle() {
+                    const el = document.createElement('div');
+                    el.classList.add('particle');
+                    const size = 3 + Math.random() * 6;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.width = size + 'px';
+                    el.style.height = size + 'px';
+                    el.style.background = color;
+                    el.style.boxShadow = `0 0 6px ${color}`;
+                    container.appendChild(el);
+                    particles.push({
+                        el,
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        vx: (Math.random() - 0.5) * 0.6,
+                        vy: (Math.random() - 0.5) * 0.6,
+                        rot: Math.random() * 360,
+                        vr: (Math.random() - 0.5) * 2,
+                        born: performance.now(),
+                        maxLife: 4000 + Math.random() * 4000
+                    });
+                }
+
+                function tick(now) {
+                    mouseVX *= 0.94;
+                    mouseVY *= 0.94;
+                    scrollImpulse *= 0.94;
+                    const W = window.innerWidth, H = window.innerHeight;
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const p = particles[i];
+                        const age = now - p.born;
+                        if (age > p.maxLife) {
+                            p.el.remove();
+                            particles.splice(i, 1);
+                            continue;
+                        }
+                        p.vx = Math.max(-0.5, Math.min(0.5, p.vx + (Math.random() - 0.5) * 0.02));
+                        p.vy = Math.max(-0.5, Math.min(0.5, p.vy + (Math.random() - 0.5) * 0.02));
+                        p.vy += scrollImpulse * 0.08;
+                        const dx = mouseX - p.x, dy = mouseY - p.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 400) {
+                            const t = 1 - dist / 400;
+                            const w = t * t * 0.25;
+                            p.vx += (mouseVX * 0.6 - p.vx) * w;
+                            p.vy += (mouseVY * 0.6 - p.vy) * w;
+                        }
+                        p.vx = Math.max(-3, Math.min(3, p.vx * 0.99));
+                        p.vy = Math.max(-3, Math.min(3, p.vy * 0.99));
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.y < -15) p.y = H + 10;
+                        else if (p.y > H + 15) p.y = -10;
+                        if (p.x < -15) p.x = W + 10;
+                        else if (p.x > W + 15) p.x = -10;
+                        p.rot += p.vr;
+                        const fade = Math.min(age / 500, (p.maxLife - age) / 800, 1);
+                        p.el.style.opacity = Math.max(0, fade);
+                        p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`;
+                    }
+                    requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+
+                for (let i = 0; i < 30; i++) createParticle();
+                setInterval(createParticle, 300);
+            })();
+
+            const starsContainer = document.querySelector('.stars');
+            if (starsContainer) {
+                for (let i = 0; i < 100; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.animationDelay = `${Math.random() * 2}s`;
+                    star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                    starsContainer.appendChild(star);
+                }
+            }
+
+            document.querySelectorAll('.ripple-effect').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const ripple = document.createElement('div');
+                    ripple.classList.add('ripple');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    ripple.style.width = ripple.style.height = `${size}px`;
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // ===== 登录窗口逻辑 =====
+            const loginButtons = document.querySelectorAll('.login-button');
+            const loginModal = document.getElementById('loginModal');
+            const loginModalContent = document.getElementById('loginModalContent');
+            const closeLoginModal = document.getElementById('closeLoginModal');
+            const loginForm = document.getElementById('loginForm');
+            const accountLoginTab = document.getElementById('accountLoginTab');
+            const phoneLoginTab = document.getElementById('phoneLoginTab');
+            const accountLogin = document.getElementById('accountLogin');
+            const phoneLogin = document.getElementById('phoneLogin');
+            let currentLoginMethod = 'account';
+            const tabSlider = document.getElementById('tabSlider');
+            const loginMsg = document.getElementById('loginMsg');
+
+            function showLoginMsg(text, type = 'error') {
+                loginMsg.textContent = text;
+                loginMsg.className = 'mb-4 text-sm px-4 py-2.5 rounded-lg border ' +
+                    (type === 'error'
+                        ? 'bg-red-500/15 border-red-400/40 text-red-200'
+                        : 'bg-green-500/15 border-green-400/40 text-green-200');
+            }
+            function hideLoginMsg() { loginMsg.className = 'hidden'; }
+
+            function switchLoginTab(method) {
+                if (currentLoginMethod === method) return;
+                currentLoginMethod = method;
+                const active = method === 'account' ? accountLoginTab : phoneLoginTab;
+                const inactive = method === 'account' ? phoneLoginTab : accountLoginTab;
+                active.classList.add('text-accent');
+                active.classList.remove('text-white/60');
+                inactive.classList.remove('text-accent');
+                inactive.classList.add('text-white/60');
+                tabSlider.style.transform = method === 'account' ? 'translateX(0)' : 'translateX(100%)';
+                accountLogin.classList.toggle('hidden', method !== 'account');
+                phoneLogin.classList.toggle('hidden', method !== 'phone');
+                if (method === 'account') generateCaptcha();
+                hideLoginMsg();
+            }
+            accountLoginTab.addEventListener('click', () => switchLoginTab('account'));
+            phoneLoginTab.addEventListener('click', () => switchLoginTab('phone'));
+
+            const passwordInput = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+            togglePassword.addEventListener('click', () => {
+                const hide = passwordInput.type === 'password';
+                passwordInput.type = hide ? 'text' : 'password';
+                togglePassword.querySelector('i').classList.toggle('fa-eye', !hide);
+                togglePassword.querySelector('i').classList.toggle('fa-eye-slash', hide);
+            });
+
+            const captchaCanvas = document.getElementById('captchaCanvas');
+            const captchaInput = document.getElementById('captcha');
+            let currentCaptcha = '';
+
+            function generateCaptcha() {
+                const ctx = captchaCanvas.getContext('2d');
+                const width = captchaCanvas.width;
+                const height = captchaCanvas.height;
+                ctx.clearRect(0, 0, width, height);
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                currentCaptcha = '';
+                for (let i = 0; i < 4; i++) {
+                    currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                ctx.fillStyle = 'rgba(255,255,255,0.1)';
+                ctx.fillRect(0, 0, width, height);
+                const blues = ['rgba(129,212,250,0.5)', 'rgba(74,144,226,0.5)', 'rgba(92,107,192,0.5)'];
+                for (let i = 0; i < 4; i++) {
+                    ctx.strokeStyle = blues[Math.floor(Math.random() * blues.length)];
+                    ctx.beginPath();
+                    ctx.moveTo(Math.random()*width, Math.random()*height);
+                    ctx.lineTo(Math.random()*width, Math.random()*height);
+                    ctx.stroke();
+                }
+                for (let i = 0; i < 16; i++) {
+                    ctx.fillStyle = blues[Math.floor(Math.random() * blues.length)];
+                    ctx.beginPath();
+                    ctx.arc(Math.random()*width, Math.random()*height, 1, 0, 2*Math.PI);
+                    ctx.fill();
+                }
+                const charColors = ['#E3F2FD', '#81D4FA', '#BBDEFB', '#64B5F6'];
+                ctx.font = '20px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                for (let i = 0; i < currentCaptcha.length; i++) {
+                    ctx.fillStyle = charColors[i % charColors.length];
+                    const angle = (Math.random() - 0.5) * 0.5;
+                    ctx.save();
+                    ctx.translate(20 + i * 25, height / 2);
+                    ctx.rotate(angle);
+                    ctx.fillText(currentCaptcha[i], 0, 0);
+                    ctx.restore();
+                }
+            }
+            if (captchaCanvas) {
+                captchaCanvas.addEventListener('click', generateCaptcha);
+                generateCaptcha();
+            }
+
+            const sendCodeBtn = document.getElementById('sendCodeBtn');
+            const phoneInput = document.getElementById('phone');
+            const verificationCodeInput = document.getElementById('verificationCode');
+            let currentCode = '';
+            let countdownTimer = null;
+            let countdown = 0;
+
+            sendCodeBtn.addEventListener('click', function() {
+                const phoneNumber = phoneInput.value.trim();
+                if (!/^1[3-9]\d{9}$/.test(phoneNumber)) {
+                    showLoginMsg('请输入正确的手机号');
+                    return;
+                }
+                countdown = 60;
+                this.disabled = true;
+                this.classList.add('opacity-70', 'cursor-not-allowed');
+                this.textContent = `${countdown}秒后重发`;
+                if (countdownTimer) clearInterval(countdownTimer);
+                countdownTimer = setInterval(() => {
+                    countdown--;
+                    this.textContent = `${countdown}秒后重发`;
+                    if (countdown <= 0) {
+                        clearInterval(countdownTimer);
+                        this.disabled = false;
+                        this.classList.remove('opacity-70', 'cursor-not-allowed');
+                        this.textContent = '发送验证码';
+                    }
+                }, 1000);
+                currentCode = Math.floor(100000 + Math.random() * 900000).toString();
+                showLoginMsg(`验证码已发送到${phoneNumber}：${currentCode}（演示）`, 'success');
+            });
+
+            loginButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    loginModal.classList.remove('hidden');
+                    hideLoginMsg();
+                    setTimeout(() => {
+                        loginModalContent.classList.remove('scale-95', 'opacity-0');
+                        loginModalContent.classList.add('scale-100', 'opacity-100');
+                        document.getElementById('username').focus();
+                    }, 10);
+                });
+            });
+            const closeModal = () => {
+                loginModalContent.classList.remove('scale-100', 'opacity-100');
+                loginModalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => loginModal.classList.add('hidden'), 300);
+                if (countdownTimer) clearInterval(countdownTimer);
+            };
+            closeLoginModal.addEventListener('click', closeModal);
+            loginModal.addEventListener('click', (e) => {
+                if (e.target === loginModal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) closeModal();
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('loginSubmitBtn');
+                const setBtnLoading = (loading) => {
+                    submitBtn.disabled = loading;
+                    submitBtn.innerHTML = loading
+                        ? '<i class="fa fa-circle-o-notch login-spinner mr-2"></i>登录中...'
+                        : '登 录';
+                    submitBtn.classList.toggle('opacity-80', loading);
+                    submitBtn.classList.toggle('cursor-wait', loading);
+                };
+                if (currentLoginMethod === 'account') {
+                    const username = document.getElementById('username').value.trim();
+                    const password = passwordInput.value.trim();
+                    const captcha = captchaInput.value.trim();
+                    if (!username || !password) { showLoginMsg('请输入用户名和密码'); return; }
+                    if (username !== 'lmj' || password !== 'lmjstudio/1234') {
+                        showLoginMsg('用户名或密码错误（演示账号见提示）');
+                        return;
+                    }
+                    if (!captcha) { showLoginMsg('请输入验证码'); return; }
+                    if (captcha.toUpperCase() !== currentCaptcha) {
+                        showLoginMsg('验证码错误，请重试');
+                        generateCaptcha();
+                        captchaInput.value = '';
+                        return;
+                    }
+                    setBtnLoading(true);
+                    setTimeout(() => {
+                        setBtnLoading(false);
+                        showLoginMsg('登录成功，正在进入内部界面...', 'success');
+                        setTimeout(() => { window.location.href = 'index.in.html'; }, 800);
+                    }, 800);
+                } else {
+                    const phoneNumber = phoneInput.value.trim();
+                    const code = verificationCodeInput.value.trim();
+                    if (!phoneNumber || !/^1[3-9]\d{9}$/.test(phoneNumber)) { showLoginMsg('请输入正确的手机号'); return; }
+                    if (!code) { showLoginMsg('请输入验证码'); return; }
+                    if (code !== currentCode) { showLoginMsg('验证码错误'); return; }
+                    setBtnLoading(true);
+                    setTimeout(() => {
+                        setBtnLoading(false);
+                        showLoginMsg('登录成功，正在进入内部界面...', 'success');
+                        setTimeout(() => { window.location.href = 'index.in.html'; }, 800);
+                    }, 800);
+                }
+            });
+
+            document.getElementById('view-works-btn')?.addEventListener('click', () => {
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+            });
+            document.getElementById('about-btn')?.addEventListener('click', () => {
+                document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+            });
+            document.getElementById('block-runner-card')?.addEventListener('click', () => {
+                alert('方块跑酷游戏开发中，敬请期待！');
+            });
+
+            // ===== 联系表单：前端校验 + 交给 FormSubmit 真正发送到 lmjstudio@126.com =====
+            const contactForm = document.getElementById('contactFormReal');
+            if (contactForm) {
+                const nameInput = document.getElementById('contactName');
+                const emailInput = document.getElementById('contactEmail');
+                const messageInput = document.getElementById('contactMessage');
+                const feedback = document.getElementById('contactFormFeedback');
+                const submitBtn = document.getElementById('contactSubmitBtn');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                function showFeedback(text, type = 'error') {
+                    feedback.textContent = text;
+                    feedback.className = 'text-sm px-4 py-2.5 rounded-lg border ' +
+                        (type === 'error'
+                            ? 'bg-red-500/15 border-red-400/40 text-red-200'
+                            : 'bg-green-500/15 border-green-400/40 text-green-200');
+                    feedback.classList.remove('hidden');
+                }
+                function hideFeedback() { feedback.classList.add('hidden'); }
+
+                function validateField(input, rule) {
+                    const value = input.value.trim();
+                    const isValid = rule(value);
+                    input.classList.toggle('error', !isValid);
+                    return isValid;
+                }
+
+                [nameInput, emailInput, messageInput].forEach(input => {
+                    input.addEventListener('input', () => {
+                        if (input.classList.contains('error') && input.value.trim()) {
+                            input.classList.remove('error');
+                        }
+                        hideFeedback();
+                    });
+                });
+
+                contactForm.addEventListener('submit', (e) => {
+                    hideFeedback();
+                    let valid = true;
+                    if (!validateField(nameInput, v => v.length > 0)) valid = false;
+                    if (!validateField(emailInput, v => emailRegex.test(v))) valid = false;
+                    if (!validateField(messageInput, v => v.length > 0)) valid = false;
+
+                    if (!valid) {
+                        e.preventDefault(); // 校验不通过，阻止提交
+                        contactForm.classList.add('shake');
+                        setTimeout(() => contactForm.classList.remove('shake'), 400);
+                        showFeedback('请填写所有必填字段（姓名、邮箱、消息）', 'error');
+                        return;
+                    }
+
+                    // 校验通过：显示发送中，让浏览器正常提交到 FormSubmit
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa fa-circle-o-notch fa-spin mr-2"></i>发送中...';
+                    submitBtn.classList.add('opacity-80', 'cursor-wait');
+                    // 注意：这里不调用 e.preventDefault()，表单会 POST 到 https://formsubmit.co/lmjstudio@126.com
+                    // 提交成功后，FormSubmit 会根据 _next 参数跳转（如果 _next 为空则显示 FormSubmit 的确认页）
+                });
+            }
+
+            console.log('蓝莓酱工作室 · 联系表单已接入 FormSubmit → lmjstudio@126.com');
+        });
+    </script>
+</body>
+</html>
